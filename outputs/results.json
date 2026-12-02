@@ -1,0 +1,106 @@
+{
+  "dataset": "Semantic Drone Dataset (TU Graz), Kaggle mirror bulentsiyah/semantic-drone-dataset",
+  "tiles": {
+    "total": 38400,
+    "train": 26880,
+    "val": 5760,
+    "test": 5760,
+    "unsafe_share_test": 0.5821180555555555
+  },
+  "runtime": "CPU",
+  "models": {
+    "A": {
+      "name": "A: MobileNetV2 (CNN)",
+      "threshold": 0.31,
+      "test": {
+        "threshold": 0.31,
+        "unsafe_recall": 0.9555621831195944,
+        "accuracy": 0.9210069444444444,
+        "unsafe_precision": 0.9128205128205128,
+        "unsafe_f1": 0.933702462479965,
+        "safe_recall": 0.8728707935189032,
+        "safe_precision": 0.9337777777777778,
+        "roc_auc": 0.9798899001086775,
+        "unsafe_called_safe": 149.0,
+        "safe_called_unsafe": 306.0
+      },
+      "landing_on_test_photos": {
+        "UNSAFE": 3,
+        "no landing": 0,
+        "truly safe": 57
+      }
+    },
+    "B": {
+      "name": "B: Random Forest (hand-crafted)",
+      "threshold": 0.4,
+      "test": {
+        "threshold": 0.4,
+        "unsafe_recall": 0.9668953176260066,
+        "accuracy": 0.8854166666666666,
+        "unsafe_precision": 0.8551833289369559,
+        "unsafe_f1": 0.9076147816349384,
+        "safe_recall": 0.7719152471956793,
+        "safe_precision": 0.9436262061960387,
+        "roc_auc": 0.9595878087460138,
+        "unsafe_called_safe": 111.0,
+        "safe_called_unsafe": 549.0
+      },
+      "landing_on_test_photos": {
+        "UNSAFE": 3,
+        "no landing": 1,
+        "truly safe": 56
+      }
+    }
+  },
+  "A_extra": {
+    "train_minutes": 28.5960369626681,
+    "tflite_mb": 2.547144,
+    "ms_per_picture": 179.99038696289062,
+    "epochs": {
+      "head": 6,
+      "finetune": 10
+    }
+  },
+  "B_extra": {
+    "train_seconds": 8.630019187927246,
+    "joblib_mb": 15.256205,
+    "ms_per_picture": 571.0276126861572
+  },
+  "bootstrap_A_minus_B": [
+    {
+      "metric": "unsafe_recall",
+      "A (95% CI)": "0.956 [0.946, 0.965]",
+      "B (95% CI)": "0.967 [0.958, 0.975]",
+      "A \u2212 B (95% CI)": "-0.011 [-0.020, -0.003]",
+      "significant?": "yes"
+    },
+    {
+      "metric": "safe_recall",
+      "A (95% CI)": "0.873 [0.843, 0.897]",
+      "B (95% CI)": "0.772 [0.712, 0.819]",
+      "A \u2212 B (95% CI)": "+0.101 [+0.066, +0.143]",
+      "significant?": "yes"
+    },
+    {
+      "metric": "accuracy",
+      "A (95% CI)": "0.921 [0.910, 0.931]",
+      "B (95% CI)": "0.885 [0.862, 0.906]",
+      "A \u2212 B (95% CI)": "+0.036 [+0.020, +0.053]",
+      "significant?": "yes"
+    },
+    {
+      "metric": "unsafe_f1",
+      "A (95% CI)": "0.934 [0.920, 0.945]",
+      "B (95% CI)": "0.908 [0.884, 0.927]",
+      "A \u2212 B (95% CI)": "+0.026 [+0.015, +0.040]",
+      "significant?": "yes"
+    },
+    {
+      "metric": "roc_auc",
+      "A (95% CI)": "0.980 [0.975, 0.984]",
+      "B (95% CI)": "0.960 [0.950, 0.968]",
+      "A \u2212 B (95% CI)": "+0.020 [+0.014, +0.027]",
+      "significant?": "yes"
+    }
+  ]
+}
