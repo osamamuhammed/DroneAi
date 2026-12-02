@@ -52,13 +52,12 @@ for k, m in enumerate('AB'):
         ax.bar(x, v, w, color=COLOR[m], edgecolor='white', linewidth=2, zorder=2,
                label=R['models'][m]['name'] if i == 0 else None)
         ax.errorbar(x, v, yerr=[[v - lo], [hi - v]], color=INK, lw=1.2, capsize=3, zorder=3)
-ax.axhline(0.95, color=INK2, ls=':', lw=1, zorder=1)
-ax.text(len(METRICS) - 0.45, 0.955, 'target 0.95 (unsafe recall)', color=INK2, fontsize=8, ha='right', va='bottom')
+ax.axhline(0.95, color=INK2, ls=':', lw=1, zorder=1, label='target 0.95 (unsafe recall)')
 ax.set_xticks(range(len(METRICS)), [lbl for _, lbl in METRICS])
 ax.set_ylim(0, 1.05); ax.set_ylabel('test score (95% bootstrap CI)')
 ax.grid(axis='y', color=GRID, zorder=0); ax.set_axisbelow(True)
 for s in ['top', 'right']: ax.spines[s].set_visible(False)
-ax.legend(loc='lower left', bbox_to_anchor=(0, 1.0), ncol=2, frameon=False)
+ax.legend(loc='lower left', bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=9)
 ax.set_title('Test-set quality at each model\'s chosen threshold', loc='left', fontweight='bold', pad=28)
 
 for j, (key_a, key_b, title, unit) in enumerate([
